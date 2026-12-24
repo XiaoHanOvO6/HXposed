@@ -1,7 +1,6 @@
 package com.hxposed.ovo.hook
 
 import android.content.Context
-import android.widget.Toast
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
 import de.robv.android.xposed.XposedHelpers
@@ -24,7 +23,6 @@ object SettingEntryHook {
 
     private const val ITEM_ID = 0x4858
     private const val TITLE = "HXposed"
-    private const val TOAST_TEXT = "泥嚎~"
 
     fun install(classLoader: ClassLoader) {
         runCatching {
@@ -81,7 +79,7 @@ object SettingEntryHook {
         val click = Proxy.newProxyInstance(classLoader, arrayOf(function0Class)) { proxy, method, args ->
             when (method.name) {
                 "invoke" -> {
-                    Toast.makeText(context, TOAST_TEXT, Toast.LENGTH_SHORT).show()
+                    SettingDialog.show(context)
                     unitInstance
                 }
                 "equals" -> proxy === args?.getOrNull(0)

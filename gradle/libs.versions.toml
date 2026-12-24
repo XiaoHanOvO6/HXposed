@@ -9,6 +9,7 @@ material = "1.10.0"
 activityKtx = "1.13.0"
 kotlin = "2.2.10"
 composeBom = "2026.02.01"
+miuix = "0.8.8"
 xposed = "82"
 
 [libraries]
@@ -24,7 +25,7 @@ androidx-compose-bom = { group = "androidx.compose", name = "compose-bom", versi
 androidx-compose-ui = { group = "androidx.compose.ui", name = "ui" }
 androidx-compose-ui-tooling = { group = "androidx.compose.ui", name = "ui-tooling" }
 androidx-compose-ui-tooling-preview = { group = "androidx.compose.ui", name = "ui-tooling-preview" }
-androidx-compose-material3 = { group = "androidx.compose.material3", name = "material3" }
+miuix = { group = "top.yukonga.miuix.kmp", name = "miuix", version.ref = "miuix" }
 xposed-api = { group = "de.robv.android.xposed", name = "api", version.ref = "xposed" }
 
 [plugins]
