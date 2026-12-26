@@ -1,7 +1,5 @@
 package com.hxposed.ovo.hook
 
-import android.app.AndroidAppHelper
-import android.content.Context
 import de.robv.android.xposed.XC_MethodHook
 import de.robv.android.xposed.XposedBridge
 import de.robv.android.xposed.XposedHelpers
@@ -35,7 +33,7 @@ object ChatAvatarHook {
                     infoClass,
                     object : XC_MethodHook() {
                         override fun afterHookedMethod(param: MethodHookParam?) {
-                            if (param != null && ChatAvatarSwitch.isEnabled()) param.result = value
+                            if (param != null && ChatFeature.AVATAR.isEnabled()) param.result = value
                         }
                     }
                 )
@@ -44,30 +42,4 @@ object ChatAvatarHook {
         }
     }
     private fun log(message: String) = XposedBridge.log("[HXposed] $message")
-}
-
-/**
- * 消息头像开关。
- * 存在宿主（TIM）自己的 SharedPreferences 里，因为弹窗和 Hook 都跑在 TIM 进程，
- * 二者 UID 一致，读写同一份文件即可；不会和模块自身进程的设置混在一起。
- */
-@Suppress("DEPRECATION")
-object ChatAvatarSwitch {
-
-    private const val PREFS_NAME = "hxposed_hook_prefs"
-    private const val KEY_ENABLED = "chat_avatar_enabled"
-    private const val DEFAULT_ENABLED = true
-
-    fun isEnabled(context: Context? = AndroidAppHelper.currentApplication()): Boolean =
-        context
-            ?.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            ?.getBoolean(KEY_ENABLED, DEFAULT_ENABLED)
-            ?: DEFAULT_ENABLED
-
-    fun setEnabled(context: Context, enabled: Boolean) {
-        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
-            .edit()
-            .putBoolean(KEY_ENABLED, enabled)
-            .apply()
-    }
 }

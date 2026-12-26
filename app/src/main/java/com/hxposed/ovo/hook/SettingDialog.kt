@@ -84,7 +84,6 @@ private class SettingsWindow(private val activity: Activity) :
             setViewTreeViewModelStoreOwner(this@SettingsWindow)
             setContent {
                 var theme by remember { mutableStateOf(DialogThemeStore.load(activity)) }
-                var avatars by remember { mutableStateOf(ChatAvatarSwitch.isEnabled(activity)) }
                 val dark = when (theme) {
                     DialogThemeMode.FOLLOW_SYSTEM -> isSystemInDarkTheme()
                     DialogThemeMode.LIGHT -> false
@@ -98,11 +97,6 @@ private class SettingsWindow(private val activity: Activity) :
                 }
                 MiuixTheme(colors = if (dark) darkColorScheme() else lightColorScheme()) {
                     SettingsScreen(
-                        avatars = avatars,
-                        onAvatarsChange = {
-                            ChatAvatarSwitch.setEnabled(activity, it)
-                            avatars = it
-                        },
                         theme = theme,
                         onThemeChange = {
                             DialogThemeStore.save(activity, it)

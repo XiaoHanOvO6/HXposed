@@ -27,7 +27,7 @@
             android:value="true" />
         <meta-data
             android:name="xposeddescription"
-            android:value="让 TIM 每条消息都显示头像" />
+            android:value="TIM功能拓展" />
         <meta-data
             android:name="xposedminversion"
             android:value="82" />

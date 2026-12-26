@@ -9,5 +9,6 @@ class MainHook : IXposedHookLoadPackage {
 
         ChatAvatarHook.install(lpparam.classLoader)
         SettingEntryHook.install(lpparam.classLoader)
+        StickerAsImageHook.install(lpparam.classLoader)
     }
 }
